@@ -6,21 +6,25 @@ export const createIssueSchema = z.object({
 
     volumeId: z.string().uuid(),
 
-    issueNumber: z.number().min(1),
+    issueNumber: z.coerce.number().int().min(1),
 
-    title: z.string().optional(),
+    title: z.string().trim().nullable().optional(),
+
+    status: z.enum(["UPCOMING", "PUBLISHED"]).optional(),
+
+    publishedAt: z.union([z.coerce.date(), z.literal(""), z.null()]).optional(),
   }),
 });
 
 export const updateIssueSchema = z.object({
   body: z.object({
-    issueNumber: z.number().min(1).optional(),
+    issueNumber: z.coerce.number().int().min(1).optional(),
 
-    title: z.string().optional(),
+    title: z.string().trim().nullable().optional(),
 
     status: z.enum(["UPCOMING", "PUBLISHED"]).optional(),
 
-    publishedAt: z.coerce.date().optional(),
+    publishedAt: z.union([z.coerce.date(), z.literal(""), z.null()]).optional(),
   }),
 });
 

@@ -108,7 +108,7 @@ export default function AdminSettingsPage() {
             </div>
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
               <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">API Server</p>
-              <p className="text-slate-900 font-semibold text-sm">{process.env.NEXT_PUBLIC_API_URL || "/api"}</p>
+              <p className="text-slate-900 font-semibold text-sm">{(import.meta.env.VITE_API_URL as string | undefined) || "/api"}</p>
             </div>
           </div>
         </motion.div>

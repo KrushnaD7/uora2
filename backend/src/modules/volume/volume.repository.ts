@@ -38,7 +38,33 @@ export class VolumeRepository {
       where: { journalId },
       include: {
         issues: {
-          include: { articles: true },
+          include: {
+            articles: {
+              include: {
+                submission: {
+                  select: {
+                    id: true,
+                    paperId: true,
+                    title: true,
+                    abstract: true,
+                    correspondingEmail: true,
+                    correspondingPhone: true,
+                    status: true,
+                    authors: {
+                      orderBy: { authorOrder: "asc" },
+                      include: {
+                        author: true,
+                      },
+                    },
+                    files: {
+                      orderBy: { uploadedAt: "desc" },
+                    },
+                  },
+                },
+              },
+              orderBy: { createdAt: "asc" },
+            },
+          },
           orderBy: { issueNumber: 'asc' }
         }
       },

@@ -18,6 +18,8 @@ import { requirePermission } from "../../middlewares/permission.middleware";
 import validate from "../../middlewares/validate.middleware";
 
 import {
+  createIssueSchema,
+  updateIssueSchema,
   publishIssueSchema,
 } from "./issue.validation";
 
@@ -49,6 +51,7 @@ router.post(
   "/",
   authenticate,
   requirePermission("manage_issues"),
+  validate(createIssueSchema),
   createIssue
 );
 
@@ -58,6 +61,7 @@ router.patch(
   "/:id",
   authenticate,
   requirePermission("manage_issues"),
+  validate(updateIssueSchema),
   updateIssue
 );
 

@@ -153,6 +153,7 @@ export default function App() {
           <Route path="dashboard" element={<EditorDashboardPage />} />
           <Route path="decisions" element={<EditorDecisionsPage />} />
           <Route path="journals" element={<EditorJournalsPage />} />
+          <Route path="journals/:id/workspace" element={<AdminJournalsIdWorkspacePage />} />
           <Route path="submissions" element={<EditorSubmissionsPage />} />
           <Route path="suggestions" element={<EditorSuggestionsPage />} />
         </Route>

@@ -6,7 +6,14 @@ import {
 } from "./issue.validation";
 
 export class IssueRepository {
-  create(data: CreateIssueInput) {
+  create(data: {
+    journalId: string;
+    volumeId: string;
+    issueNumber: number;
+    title?: string | null;
+    status?: string;
+    publishedAt?: Date | null;
+  }) {
     return prisma.issue.create({
       data,
     });
@@ -48,7 +55,12 @@ export class IssueRepository {
 
   update(
     id: string,
-    data: UpdateIssueInput
+    data: {
+      issueNumber?: number;
+      title?: string | null;
+      status?: string;
+      publishedAt?: Date | null;
+    }
   ) {
     return prisma.issue.update({
       where: {

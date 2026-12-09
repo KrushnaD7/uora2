@@ -14,6 +14,13 @@ import { authenticate } from "../../middlewares/auth.middleware";
 
 import { requirePermission } from "../../middlewares/permission.middleware";
 
+import validate from "../../middlewares/validate.middleware";
+
+import {
+  createVolumeSchema,
+  updateVolumeSchema,
+} from "./volume.validation";
+
 
 const router = Router();
 
@@ -50,6 +57,7 @@ router.post(
   "/",
   authenticate,
   requirePermission("manage_volumes"),
+  validate(createVolumeSchema),
   createVolume
 );
 
@@ -59,6 +67,7 @@ router.patch(
   "/:id",
   authenticate,
   requirePermission("manage_volumes"),
+  validate(updateVolumeSchema),
   updateVolume
 );
 

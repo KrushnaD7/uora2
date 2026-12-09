@@ -1,5 +1,10 @@
+import { prisma } from "../../config/prisma";
 import { VolumeRepository } from "./volume.repository";
 import { JournalRepository } from "../journal/journal.repository";
+import {
+  cleanupSubmissionsAfterArticleDelete,
+  removeUnreferencedFiles,
+} from "../article/article.cleanup";
 
 import {
   CreateVolumeInput,
@@ -13,7 +18,7 @@ export class VolumeService {
   constructor(
     private repository = new VolumeRepository(),
     private journalRepository = new JournalRepository()
-  ) {}
+  ) { }
 
   // Create Volume
   async createVolume(data: CreateVolumeInput) {
@@ -74,6 +79,21 @@ export class VolumeService {
       throw new NotFoundError("Volume not found");
     }
 
+    if (
+      data.volumeNumber !== undefined &&
+      data.volumeNumber !== volume.volumeNumber
+    ) {
+      const existing = await this.repository.findByJournalAndNumber(
+        volume.journalId,
+        data.volumeNumber
+      );
+      if (existing && existing.id !== id) {
+        throw new ConflictError(
+          "Volume number already exists for this journal"
+        );
+      }
+    }
+
     return this.repository.update(id, data);
   }
 
@@ -85,6 +105,17 @@ export class VolumeService {
       throw new NotFoundError("Volume not found");
     }
 
-    await this.repository.delete(id);
+    const plan = await prisma.$transaction(async (tx) => {
+      const articles = await tx.article.findMany({
+        where: { issue: { volumeId: id } },
+        select: { submissionId: true, pdfUrl: true },
+      });
+
+      await tx.volume.delete({ where: { id } });
+
+      return cleanupSubmissionsAfterArticleDelete(tx, articles);
+    });
+
+    await removeUnreferencedFiles(prisma, plan.filesToCheck);
   }
 }

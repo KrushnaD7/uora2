@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Edit2, Trash2, Search, AlertCircle, X, BookOpen } from "lucide-react";
 import { api } from "@/lib/api/client";
+import { Link } from "@/lib/nav";
 
 interface Journal {
   id: string;
@@ -213,11 +214,10 @@ export default function EditorJournalsPage() {
                       </td>
                       <td className="p-4">
                         <span
-                          className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
-                            journal.status === "ACTIVE"
+                          className={`px-2.5 py-1 rounded-full text-xs font-semibold ${journal.status === "ACTIVE"
                               ? "bg-green-100 text-green-700"
                               : "bg-red-100 text-red-700"
-                          }`}
+                            }`}
                         >
                           {journal.status}
                         </span>
@@ -226,6 +226,13 @@ export default function EditorJournalsPage() {
                         {new Date(journal.createdAt).toLocaleDateString()}
                       </td>
                       <td className="p-4 text-right">
+                        <Link
+                          href={`/editor/journals/${journal.id}/workspace`}
+                          className="px-3 py-1.5 text-xs font-semibold text-[#0B8A83] bg-[#DDF6F4]/70 hover:bg-[#DDF6F4] rounded-lg transition-colors mr-2 inline-flex items-center gap-1.5"
+                          title="Manage Volumes, Issues & Articles"
+                        >
+                          <BookOpen size={14} /> Workspace
+                        </Link>
                         <button
                           onClick={() => openEditModal(journal)}
                           className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors mr-2"
@@ -276,12 +283,16 @@ export default function EditorJournalsPage() {
                     value={formData.name}
                     onChange={(e) => {
                       const name = e.target.value;
-                      setFormData({
-                        ...formData,
+                      setFormData((prev) => ({
+                        ...prev,
                         name,
-                        slug: generateSlug(name),
-                        subdomain: generateSlug(name),
-                      });
+                        ...(selectedJournal
+                          ? {}
+                          : {
+                            slug: generateSlug(name),
+                            subdomain: generateSlug(name),
+                          }),
+                      }));
                     }}
                     className="w-full h-12 px-4 rounded-xl border border-slate-200 outline-none focus:border-[#0B8A83] focus:ring-1 focus:ring-[#0B8A83] transition-all"
                     placeholder="Journal of Advanced Research"

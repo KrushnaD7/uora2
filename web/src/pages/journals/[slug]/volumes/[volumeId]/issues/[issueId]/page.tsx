@@ -209,7 +209,7 @@ function ArticleRow({ article }: { article: ArticleModel }) {
         >
           Abstract
         </Button>
-        {article.id && (
+        {article.pdfUrl && (
           <a
             href={getArticleDownloadUrl(article.id)}
             target="_blank"

@@ -290,11 +290,10 @@ export default function AdminJournalsPage() {
                       </td>
                       <td className="p-4">
                         <span
-                          className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
-                            journal.status === "ACTIVE"
+                          className={`px-2.5 py-1 rounded-full text-xs font-semibold ${journal.status === "ACTIVE"
                               ? "bg-green-100 text-green-700"
                               : "bg-red-100 text-red-700"
-                          }`}
+                            }`}
                         >
                           {journal.status}
                         </span>
@@ -314,10 +313,10 @@ export default function AdminJournalsPage() {
                         </a>
                         <Link
                           href={`/admin/journals/${journal.id}/workspace`}
-                          className="p-2 text-[#0B8A83] hover:bg-[#DDF6F4] rounded-lg transition-colors mr-2 inline-block"
-                          title="Manage Workspace"
+                          className="px-3 py-1.5 text-xs font-semibold text-[#0B8A83] bg-[#DDF6F4]/70 hover:bg-[#DDF6F4] rounded-lg transition-colors mr-2 inline-flex items-center gap-1.5"
+                          title="Manage Volumes, Issues & Articles"
                         >
-                          <BookOpen size={16} />
+                          <BookOpen size={14} /> Workspace
                         </Link>
                         <button
                           onClick={() => openEditModal(journal)}
@@ -365,22 +364,20 @@ export default function AdminJournalsPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("details")}
-                  className={`px-4 py-2 text-sm font-semibold rounded-t-lg transition-colors ${
-                    activeTab === "details"
+                  className={`px-4 py-2 text-sm font-semibold rounded-t-lg transition-colors ${activeTab === "details"
                       ? "text-[#0B8A83] border-b-2 border-[#0B8A83]"
                       : "text-slate-500 hover:text-slate-700"
-                  }`}
+                    }`}
                 >
                   Journal Details
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("content")}
-                  className={`px-4 py-2 text-sm font-semibold rounded-t-lg transition-colors ${
-                    activeTab === "content"
+                  className={`px-4 py-2 text-sm font-semibold rounded-t-lg transition-colors ${activeTab === "content"
                       ? "text-[#0B8A83] border-b-2 border-[#0B8A83]"
                       : "text-slate-500 hover:text-slate-700"
-                  }`}
+                    }`}
                 >
                   Content &amp; Settings
                 </button>
@@ -398,12 +395,16 @@ export default function AdminJournalsPage() {
                           value={formData.name}
                           onChange={(e) => {
                             const name = e.target.value;
-                            setFormData({
-                              ...formData,
+                            setFormData((prev) => ({
+                              ...prev,
                               name,
-                              slug: generateSlug(name),
-                              subdomain: generateSlug(name),
-                            });
+                              ...(selectedJournal
+                                ? {}
+                                : {
+                                  slug: generateSlug(name),
+                                  subdomain: generateSlug(name),
+                                }),
+                            }));
                           }}
                           className="w-full h-12 px-4 rounded-xl border border-slate-200 outline-none focus:border-[#0B8A83] focus:ring-1 focus:ring-[#0B8A83] transition-all"
                           placeholder="Journal of Advanced Research"
