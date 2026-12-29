@@ -1,13 +1,12 @@
 import { Link } from "@/lib/nav";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import Badge from "@/components/ui/Badge";
-import Button from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 import type { Journal } from "./types";
 
 /**
- * The lead journal in the featured grid: full metadata, both actions visible.
+ * The lead journal in the featured grid: full metadata, whole card links to it.
  * Compact siblings use `JournalRow` so the section never reads as four
  * identical cards.
  */
@@ -62,7 +61,13 @@ export default function JournalCard({
         </div>
 
         <h3 className="font-display mt-6 text-[1.65rem] font-semibold leading-[1.16] tracking-[-0.02em] text-navy-950 sm:text-[1.9rem]">
-          {journal.title}
+          {/* Stretched link: the whole card opens the journal */}
+          <Link
+            href={journal.website}
+            className="transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-brand-700"
+          >
+            {journal.title}
+          </Link>
         </h3>
 
         <p className="mt-4 max-w-xl text-[15px] leading-7 text-ink-600">
@@ -79,17 +84,6 @@ export default function JournalCard({
             </div>
           ))}
         </dl>
-
-        <div className="mt-8 flex flex-wrap gap-3 pt-1">
-          <Button href={journal.website} size="md">
-            Submit to this journal
-            <ArrowRight className="size-4 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
-          </Button>
-          <Button href={journal.website} variant="secondary" size="md">
-            Journal homepage
-            <ArrowUpRight className="size-4" />
-          </Button>
-        </div>
       </div>
     </article>
   );

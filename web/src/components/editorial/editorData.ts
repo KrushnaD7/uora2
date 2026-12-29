@@ -4,7 +4,7 @@ export const editors: Editor[] = [
   {
     id: 1,
     role: "Editor-in-Chief",
-    name: "Prof. Pawan D. Somavanshi",
+    name: "Dr. Pawan D. Somavanshi",
     designation: "Ph.D. Mechanical",
     affiliation:
       "Editor-in-Chief at Uora Publications and Uora Institute",

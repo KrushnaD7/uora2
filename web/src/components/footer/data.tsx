@@ -10,7 +10,7 @@ export const exploreLinks: FooterLink[] = [
   { title: "About UORA", href: "/#about" },
   { title: "Our purpose", href: "/#purpose" },
   { title: "Journals", href: "/journals" },
-  { title: "Editorial board", href: "/#editorial" },
+  { title: "Editorial board", href: "/editorial-board" },
   { title: "Gallery", href: "/gallery" },
   { title: "Archives", href: "/archives" },
   { title: "Contact", href: "/#contact" },

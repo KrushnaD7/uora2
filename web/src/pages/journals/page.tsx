@@ -43,7 +43,7 @@ export default function JournalsPage() {
           <Reveal delay={0.12}>
             <p className="mt-6 max-w-2xl text-[17px] leading-8 text-ink-600">
               International, peer-reviewed, open-access titles published
-              quarterly by UORA Publications.
+              bi-monthly by UORA Publications.
             </p>
           </Reveal>
 
@@ -53,7 +53,7 @@ export default function JournalsPage() {
                 <Badge tone="brand">{journals.length} titles</Badge>
                 <Badge tone="navy">Open access</Badge>
                 <Badge>Peer reviewed</Badge>
-                <Badge>Quarterly</Badge>
+                <Badge>Bi-monthly</Badge>
               </div>
             </Reveal>
           )}

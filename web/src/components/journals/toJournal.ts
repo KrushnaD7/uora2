@@ -22,7 +22,7 @@ export function toJournal(journal: JournalModel, index: number): Journal {
       journal.settings?.aimsScope ||
       "Universal peer-reviewed academic journal published by UORA Publications.",
     issn: journal.issn || "XXXX-XXXX",
-    frequency: "Quarterly",
+    frequency: "Bi-monthly",
     category: DISCIPLINES[journal.slug] || "Multidisciplinary",
     publisher: "UORA Publications",
     language: "English",

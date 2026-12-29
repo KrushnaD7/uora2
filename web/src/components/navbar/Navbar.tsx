@@ -57,27 +57,31 @@ const Navbar = memo(function Navbar() {
         className={cn(
           "fixed inset-x-0 top-0 z-50 overflow-hidden bg-navy-950 text-white",
           "transition-[height,opacity] duration-400 ease-out",
-          scrolled ? "h-0 opacity-0" : "h-9 opacity-100"
+          scrolled ? "h-0 opacity-0" : "h-10 opacity-100"
         )}
         aria-hidden={scrolled}
       >
-        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
-          <p className="flex min-w-0 items-center gap-2.5 text-[12.5px]">
+        <div className="mx-auto flex h-10 max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
+          <Link
+            href={submitHref}
+            tabIndex={scrolled ? -1 : undefined}
+            className="group flex min-w-0 items-center gap-2.5 text-[13px]"
+          >
             <span className="relative flex size-1.5 shrink-0">
               <span className="absolute inline-flex size-full animate-ping-slow rounded-full bg-accent-400" />
               <span className="relative inline-flex size-1.5 rounded-full bg-accent-400" />
             </span>
             {/* Kept to one line at every width — the bar has a fixed height */}
-            <span className="truncate text-navy-100">
+            <span className="truncate text-navy-100 underline-offset-4 group-hover:underline">
               <span className="hidden sm:inline">Call for Papers · </span>
-              <span className="text-white">Volume 1, Issue 1</span> now open
+              <span className="text-white">Volume 1, Issue 6</span> now open
               <span className="hidden sm:inline"> for submissions</span>
             </span>
-          </p>
+          </Link>
 
-          <div className="hidden items-center gap-6 text-[12.5px] text-navy-200 md:flex">
-            <span className="font-mono tracking-tight">
-              DOI prefix 10.4589
+          <div className="hidden items-center gap-6 text-[13px] text-navy-200 md:flex">
+            <span className="whitespace-nowrap font-mono tracking-tight">
+              DOI prefix 10.67232
             </span>
             <span aria-hidden className="h-3 w-px bg-white/15" />
             <a
@@ -93,21 +97,21 @@ const Navbar = memo(function Navbar() {
       <header
         className={cn(
           "fixed inset-x-0 z-50 transition-[top,padding] duration-400 ease-out",
-          scrolled ? "top-0 py-3" : "top-9 py-0"
+          scrolled ? "top-0 py-3" : "top-10 py-0"
         )}
       >
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[88rem] px-4 sm:px-6 lg:px-8">
           <div
             className={cn(
-              "flex items-center justify-between gap-6 transition-all duration-400 ease-out",
+              "flex items-center justify-between gap-3 transition-all min-[1440px]:gap-5 duration-400 ease-out",
               scrolled
-                ? "h-16 rounded-2xl border border-line/90 bg-white/85 px-4 shadow-lg backdrop-blur-xl sm:px-5"
-                : "h-20 rounded-2xl border border-transparent bg-transparent px-1"
+                ? "h-[4.5rem] rounded-2xl border border-line/90 bg-white/85 px-4 shadow-lg backdrop-blur-xl sm:px-5"
+                : "h-[5.5rem] rounded-2xl border border-transparent bg-transparent px-1"
             )}
           >
             <Brand />
 
-            <nav aria-label="Primary" className="hidden lg:block">
+            <nav aria-label="Primary" className="hidden xl:block">
               <ul className="flex items-center gap-0.5">
                 {navItems.map((item) => {
                   const active = item.section
@@ -119,7 +123,7 @@ const Navbar = memo(function Navbar() {
                         href={item.href}
                         aria-current={active ? "true" : undefined}
                         className={cn(
-                          "relative block rounded-lg px-2.5 py-2 text-[13.5px] font-medium transition-colors duration-200",
+                          "relative block rounded-lg whitespace-nowrap px-1.5 py-2 text-[14px] font-medium transition-colors duration-200 min-[1440px]:px-2.5 min-[1440px]:text-[14.5px]",
                           active
                             ? "text-brand-700"
                             : "text-ink-700 hover:text-navy-950"
@@ -129,7 +133,7 @@ const Navbar = memo(function Navbar() {
                         <span
                           aria-hidden
                           className={cn(
-                            "absolute inset-x-2.5 -bottom-0.5 h-0.5 origin-left rounded-full bg-brand-600 transition-transform duration-300 ease-out",
+                            "absolute inset-x-1.5 -bottom-0.5 min-[1440px]:inset-x-2.5 h-0.5 origin-left rounded-full bg-brand-600 transition-transform duration-300 ease-out",
                             active ? "scale-x-100" : "scale-x-0"
                           )}
                         />
@@ -143,7 +147,7 @@ const Navbar = memo(function Navbar() {
             <div className="flex items-center gap-2.5">
               <Link
                 href="/login"
-                className="hidden rounded-lg px-3 py-2 text-[14px] font-medium text-ink-700 transition-colors hover:text-navy-950 xl:block"
+                className="hidden rounded-lg px-2 py-2 text-[14px] min-[1440px]:px-3 min-[1440px]:text-[14.5px] font-medium whitespace-nowrap text-ink-700 transition-colors hover:text-navy-950 sm:block"
               >
                 Author Login
               </Link>
@@ -158,7 +162,7 @@ const Navbar = memo(function Navbar() {
                 onClick={handleMenuOpen}
                 aria-label="Open navigation"
                 aria-expanded={menuOpen}
-                className="flex size-11 items-center justify-center rounded-xl border border-line bg-white text-navy-900 shadow-xs transition-colors hover:bg-ink-50 lg:hidden"
+                className="flex size-11 items-center justify-center rounded-xl border border-line bg-white text-navy-900 shadow-xs transition-colors hover:bg-ink-50 xl:hidden"
               >
                 <Menu className="size-5" />
               </button>

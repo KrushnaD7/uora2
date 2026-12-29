@@ -10,7 +10,7 @@ export const navItems: NavItem[] = [
   { label: "Vision", href: "/#vision", section: "vision" },
   { label: "Mission", href: "/#mission", section: "mission" },
   { label: "Journals", href: "/journals" },
-  { label: "Editorial", href: "/#editorial", section: "editorial" },
+  { label: "Editorial Board", href: "/editorial-board" },
   { label: "Why UORA", href: "/#why-uora", section: "why-uora" },
   { label: "Gallery", href: "/gallery" },
   { label: "Archives", href: "/archives" },

@@ -51,8 +51,8 @@ export default function EditorialBoard() {
           }
           description="Our editorial board maintains the standards of scholarly publishing through rigorous peer review, academic integrity and named responsibility."
           action={
-            <Button href="/#contact" variant="secondary" size="lg">
-              Join the review panel
+            <Button href="/editorial-board" variant="secondary" size="lg">
+              View full editorial board
               <ArrowRight className="size-4 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
             </Button>
           }

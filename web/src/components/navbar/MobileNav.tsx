@@ -90,7 +90,7 @@ const MobileNav = memo(function MobileNav({
   }, [open, onClose]);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <div
         aria-hidden
         onClick={onClose}

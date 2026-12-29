@@ -266,7 +266,7 @@ const EditorialConsole = memo(function EditorialConsole() {
         {/* Console footer */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-ink-50/70 px-4 py-3 sm:px-5">
           <span className="font-mono text-[11px] tracking-tight text-ink-600">
-            doi.org/10.4589/ujcsai.2026.0184
+            doi.org/10.67232/ujcsai.2026.0184
           </span>
           <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-700">
             <BadgeCheck className="size-3.5" />

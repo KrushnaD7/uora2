@@ -101,7 +101,7 @@ export default function FeaturedJournals() {
               <div className="border-t border-line bg-ink-50/70 px-6 py-5">
                 <p className="flex items-start gap-2.5 text-[13px] leading-6 text-ink-600">
                   <Library className="mt-0.5 size-4 shrink-0 text-brand-600" />
-                  Every title is quarterly, open access under CC BY 4.0, and
+                  Every title is bi-monthly, open access under CC BY 4.0, and
                   assigns a permanent DOI on acceptance.
                 </p>
               </div>

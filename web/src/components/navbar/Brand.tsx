@@ -23,7 +23,7 @@ export default function Brand({
     >
       <span
         className={cn(
-          "relative flex size-10 shrink-0 items-center justify-center rounded-xl",
+          "relative flex size-12 shrink-0 items-center justify-center rounded-xl",
           "transition-transform duration-300 ease-out group-hover:scale-[1.04]",
           // The mark carries its own dark navy; it needs a light ground on both tones
           dark ? "bg-white ring-1 ring-white/25" : "bg-white ring-1 ring-line"
@@ -32,16 +32,16 @@ export default function Brand({
         <img
           src="/images/uora-mark.png"
           alt=""
-          width={28}
-          height={28}
-          className="size-7 object-contain"
+          width={34}
+          height={34}
+          className="size-[34px] object-contain"
         />
       </span>
 
       <span className={cn("leading-none", compact && "hidden sm:block")}>
         <span
           className={cn(
-            "block text-[19px] font-bold tracking-[-0.01em]",
+            "block text-[22px] font-bold tracking-[-0.01em]",
             dark ? "text-white" : "text-navy-950"
           )}
         >
@@ -49,7 +49,7 @@ export default function Brand({
         </span>
         <span
           className={cn(
-            "mt-1 block text-[9.5px] font-semibold uppercase tracking-[0.3em]",
+            "mt-1 block text-[10.5px] font-semibold uppercase tracking-[0.3em]",
             dark ? "text-accent-300" : "text-ink-500"
           )}
         >

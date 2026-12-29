@@ -16,7 +16,7 @@ import Reveal from "@/components/ui/Reveal";
  */
 const standards = [
   { icon: ScrollText, label: "Peer reviewed", detail: "Double-blind" },
-  { icon: Fingerprint, label: "DOI assignment", detail: "Prefix 10.4589" },
+  { icon: Fingerprint, label: "DOI assignment", detail: "Prefix 10.67232" },
   { icon: Unlock, label: "Open access", detail: "CC BY 4.0" },
   { icon: BadgeCheck, label: "Ethical publishing", detail: "Transparent" },
   { icon: Globe2, label: "Global visibility", detail: "50+ countries" },

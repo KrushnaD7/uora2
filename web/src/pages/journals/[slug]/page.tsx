@@ -63,7 +63,7 @@ export default function JournalDetailPage() {
   const meta = [
     { key: "ISSN", value: journal.issn || "Pending" },
     ...(journal.eissn ? [{ key: "eISSN", value: journal.eissn }] : []),
-    { key: "Frequency", value: "Quarterly" },
+    { key: "Frequency", value: "Bi-monthly" },
     { key: "Language", value: "English" },
     { key: "Volumes", value: String(journal.volumes?.length || 0) },
     { key: "Articles", value: String(totalArticles) },

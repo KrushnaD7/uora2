@@ -22,6 +22,7 @@ const Home = lazy(() => import("@/pages/page"));
 const ApplyPage = lazy(() => import("@/pages/apply/page"));
 const ArchivesPage = lazy(() => import("@/pages/archives/page"));
 const ArticlesIdPage = lazy(() => import("@/pages/articles/[id]/page"));
+const EditorialBoardPage = lazy(() => import("@/pages/editorial-board/page"));
 const EthicsPage = lazy(() => import("@/pages/ethics/page"));
 const GalleryPage = lazy(() => import("@/pages/gallery/page"));
 const GuidelinesPage = lazy(() => import("@/pages/guidelines/page"));
@@ -80,6 +81,7 @@ function JournalSubdomainApp() {
           <Routes>
             <Route path="/" element={<JournalsSlugPage />} />
             <Route path="/archives" element={<JournalsSlugArchivesPage />} />
+            <Route path="/editorial-board" element={<EditorialBoardPage />} />
             <Route path="/ethics" element={<JournalsSlugEthicsPage />} />
             <Route path="/guidelines" element={<JournalsSlugGuidelinesPage />} />
             <Route path="/peer-review" element={<JournalsSlugPeerreviewPage />} />
@@ -111,6 +113,7 @@ export default function App() {
         <Route path="/apply" element={<ApplyPage />} />
         <Route path="/archives" element={<ArchivesPage />} />
         <Route path="/articles/:id" element={<ArticlesIdPage />} />
+        <Route path="/editorial-board" element={<EditorialBoardPage />} />
         <Route path="/ethics" element={<EthicsPage />} />
         <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/guidelines" element={<GuidelinesPage />} />
