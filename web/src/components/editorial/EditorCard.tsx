@@ -32,7 +32,7 @@ export default function EditorCard({ editor }: { editor: Editor }) {
       </div>
 
       {/* Details */}
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
+      <div className="flex min-w-0 flex-1 flex-col p-6 sm:p-7">
         <h3 className="text-[19px] font-semibold leading-snug tracking-[-0.01em] text-navy-950">
           {editor.name}
         </h3>
